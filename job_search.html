@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Job Search Diagram</title>
+    <script src="https://cdn.plot.ly/plotly-3.5.0.min.js" charset="utf-8"></script>
+</head>
+
+<body>
+    <div id="plotly" style="width: 100%; height: 100%;"></div>
+    <script>
+        const data = {
+            type: "sankey",
+            orientation: "h",
+            arrangement: "snap",
+            node: {
+                pad: 47,
+                thickness: 30,
+                label: [
+                    "Jobs applied to (47)",
+                    "No response (20)",
+                    "Rejection response (21)",
+                    "First interview (6)",
+                    "Second interview (5)",
+                    "Failed technical interview (3)",
+                    "I rejected going further (1)",
+                    "Third interview (1)",
+                    "Successful job offer (1)",
+                    "Interview cancelled after scheduling (1)"
+                ],
+                align: "left"
+            },
+
+            link: {
+                source: [0, 0, 0, 3, 4, 4, 4, 7, 3],
+                target: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+                value: [20, 21, 6, 5, 3, 1, 1, 1, 1]
+            }
+        }
+
+        const layout = {
+            title: {
+                text: "My job search 2026"
+            },
+            font: {
+                size: 14
+            },
+            height: 600,
+            width: 1000
+        }
+
+
+        Plotly.react('plotly', [data], layout)
+    </script>
+</body>
+
+</html>
